@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shotify Case Study | Fara Nabila</title>
+    <meta name="description" content="Case study for Shotify, an online collaborative photobooth platform.">
+    <!-- Favicon Branding -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo fn.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/logo fn.png">
+    <link rel="apple-touch-icon" href="assets/logo fn.png">
+    <!-- Google Fonts: Plus Jakarta Sans for UI/body, Instrument Serif for elegant editorial serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific Case Study Layout Overrides */
+        .case-study-hero {
+            padding-top: 140px;
+            padding-bottom: 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero-split-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 48px;
+            align-items: center;
+            text-align: left;
+        }
+
+        .hero-text-side {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .case-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .case-subtitle {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-orange);
+            margin-top: -8px;
+        }
+
+        .case-desc-text {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .tech-tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .tech-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 12px;
+            background: rgba(0, 0, 0, 0.03);
+            color: var(--text-secondary);
+            border-radius: 100px;
+        }
+
+        .case-specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            margin-bottom: 24px;
+        }
+
+        .case-specs-table td {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            border-bottom: 1.5px dashed rgba(0, 0, 0, 0.04);
+        }
+
+        .case-specs-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .specs-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            width: 110px;
+        }
+
+        .specs-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .hero-action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-case-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--text-primary);
+            color: #FFFFFF;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-case-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            opacity: 0.95;
+        }
+
+        .btn-case-cta.outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1.5px solid var(--glass-border);
+        }
+
+        .btn-case-cta.outline:hover {
+            background: rgba(0, 0, 0, 0.02);
+            border-color: rgba(0, 0, 0, 0.12);
+        }
+
+        .hero-mockup-side {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mockup-glass-card {
+            width: 100%;
+            max-width: 420px;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            background: rgba(0, 0, 0, 0.01);
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .mockup-glass-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .mockup-glass-card:hover {
+            transform: scale(1.02) translateY(-4px);
+        }
+
+        /* Section Spacing */
+        .case-section {
+            padding: 80px 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .section-headline {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            border-left: 3px solid var(--accent-orange);
+            padding-left: 12px;
+            text-align: left;
+            margin-bottom: 32px;
+        }
+
+        .headline-centered {
+            text-align: center;
+            border-left: none;
+            padding-left: 0;
+        }
+
+        /* Problem & Solution side-by-side */
+        .problem-solution-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .intro-column {
+            text-align: left;
+        }
+
+        .intro-column h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .intro-column p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .bullets-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .bullet-item {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 16px;
+        }
+
+        .bullet-item::before {
+            content: "•";
+            position: absolute;
+            left: 2px;
+            color: var(--accent-orange);
+            font-weight: bold;
+        }
+
+        /* Key Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: var(--glass-shadow);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.04);
+            border-color: rgba(255, 92, 0, 0.12);
+        }
+
+        .feature-icon-box {
+            font-size: 1.4rem;
+        }
+
+        .feature-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .feature-desc {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
+        /* My Role 2 Columns */
+        .role-columns-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .role-column-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: var(--glass-shadow);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: var(--transition-smooth);
+        }
+
+        .role-column-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.03);
+        }
+
+        .role-card-headline {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            border-bottom: 1.5px dashed rgba(0, 0, 0, 0.04);
+            padding-bottom: 12px;
+        }
+
+        /* Technical Contribution Cards Layout */
+        .specs-table-mini {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .specs-table-mini td {
+            padding: 10px 0;
+            font-size: 0.9rem;
+            vertical-align: top;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .specs-table-mini tr:last-child td {
+            border-bottom: none;
+        }
+
+        .mini-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            width: 120px;
+            padding-top: 2px;
+            letter-spacing: 0.05em;
+        }
+
+        .mini-value {
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        .bullets-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .bullet-item {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 20px;
+            text-align: left;
+        }
+
+        .bullet-item::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-orange);
+            font-weight: bold;
+        }
+
+        @media (max-width: 500px) {
+
+            .specs-table-mini,
+            .specs-table-mini tbody,
+            .specs-table-mini tr,
+            .specs-table-mini td {
+                display: block;
+                width: 100%;
+            }
+
+            .specs-table-mini td {
+                border-bottom: none;
+                padding: 6px 0;
+            }
+
+            .specs-table-mini tr {
+                border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+                padding: 8px 0;
+            }
+
+            .specs-table-mini tr:last-child {
+                border-bottom: none;
+            }
+
+            .mini-label {
+                width: 100%;
+                margin-bottom: 4px;
+            }
+        }
+
+        /* Project Gallery Screenshots */
+        .project-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .gallery-item {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .gallery-item-full {
+            grid-column: span 2;
+        }
+
+        .gallery-image-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item-full .gallery-image-card {
+            aspect-ratio: 21 / 9;
+        }
+
+        .gallery-image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: var(--transition-smooth);
+            display: block;
+        }
+
+        .gallery-item:hover .gallery-image-card {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+            border-color: rgba(255, 92, 0, 0.15);
+        }
+
+        .gallery-item:hover .gallery-image-card img {
+            transform: scale(1.02);
+        }
+
+        .gallery-caption {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            text-align: left;
+            padding-left: 4px;
+            transition: color var(--transition-smooth);
+        }
+
+        .gallery-item:hover .gallery-caption {
+            color: var(--text-primary);
+        }
+
+        /* Reflection Learining points */
+        .reflection-block {
+            text-align: left;
+        }
+
+        .learnings-list-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .learning-point-item {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .learning-point-item::before {
+            content: "✓";
+            position: absolute;
+            left: 2px;
+            color: var(--accent-orange);
+            font-weight: bold;
+        }
+
+        /* Next Project Cards (Continue Exploring) */
+        .next-projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            width: 100%;
+            margin-top: 24px;
+        }
+
+        .next-project-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: var(--glass-shadow);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .next-project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.05);
+            border-color: var(--accent-orange);
+        }
+
+        .next-card-thumb {
+            width: 100%;
+            height: 180px;
+            border: 1.5px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.02);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 16px;
+            position: relative;
+        }
+
+        .next-card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: var(--transition-smooth);
+            display: block;
+        }
+
+        .next-card-thumb img.is-missing {
+            display: none;
+        }
+
+        .next-card-thumb.image-missing {
+            background: rgba(0, 0, 0, 0.02);
+            border: 1.5px dashed var(--glass-border);
+        }
+
+        .next-project-card:hover .next-card-thumb img {
+            transform: scale(1.02);
+        }
+
+        .next-card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .next-card-desc {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
+        .btn-arrow-row {
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            transition: var(--transition-smooth);
+            margin-top: auto;
+        }
+
+        .next-project-card:hover .btn-arrow-row {
+            color: var(--accent-orange);
+            transform: translateX(4px);
+        }
+
+        /* Fixed Navigation Back Header style */
+        .back-nav-container {
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            z-index: 1000;
+        }
+
+        .btn-back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-back-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            border-color: rgba(0, 0, 0, 0.12);
+        }
+
+        /* Responsive Overrides */
+        @media (max-width: 900px) {
+            .hero-split-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-mockup-side {
+                order: -1;
+            }
+
+            .mockup-glass-card {
+                max-width: 320px;
+            }
+
+            .problem-solution-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .role-columns-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .next-projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .case-study-hero {
+                padding-top: 100px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item-full {
+                grid-column: span 1;
+            }
+
+            .gallery-item-full .gallery-image-card {
+                aspect-ratio: 16 / 10;
+            }
+        }
+
+        /* Lightbox Modal Styles */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            max-width: 85%;
+            max-height: 75%;
+            border-radius: 12px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox-modal.active .lightbox-content {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 32px;
+            color: #FFFFFF;
+            font-size: 2.5rem;
+            font-weight: 300;
+            cursor: pointer;
+            transition: color 0.2s ease, transform 0.2s ease;
+            user-select: none;
+        }
+
+        .lightbox-close:hover {
+            color: var(--accent-orange);
+            transform: scale(1.1);
+        }
+
+        .lightbox-caption {
+            margin-top: 20px;
+            color: #E0E0E0;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-align: center;
+            max-width: 80%;
+            letter-spacing: 0.02em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Back Button -->
+    <div class="back-nav-container">
+        <a href="index.html#projects" class="btn-back-home">
+            &larr; Back to Portfolio
+        </a>
+    </div>
+
+    <!-- Case Study Hero -->
+    <header class="case-study-hero section-container">
+        <div class="hero-split-grid">
+            <!-- Left Info Panel -->
+            <div class="hero-text-side">
+                <h1 class="case-title">Shotify</h1>
+                <span class="case-subtitle">Online Collaborative Photobooth Platform</span>
+
+                <p class="case-desc-text">
+                    A browser-based online photobooth platform designed to make event photography more accessible and
+                    interactive. Users capture photos directly from their own devices while organizers manage
+                    personalized event frames.
+                </p>
+
+                <div class="tech-tags-list">
+                    <span class="tech-badge">HTML5</span>
+                    <span class="tech-badge">CSS3</span>
+                    <span class="tech-badge">Vanilla JS</span>
+                    <span class="tech-badge">Canvas API</span>
+                </div>
+
+                <table class="case-specs-table">
+                    <tr>
+                        <td class="specs-label">Client</td>
+                        <td class="specs-value">University Collaborative Project</td>
+                    </tr>
+                    <tr>
+                        <td class="specs-label">Timeline</td>
+                        <td class="specs-value">2025 — Present</td>
+                    </tr>
+                    <tr>
+                        <td class="specs-label">Role</td>
+                        <td class="specs-value">Product Design • Frontend Development</td>
+                    </tr>
+                    <tr>
+                        <td class="specs-label">Stack</td>
+                        <td class="specs-value">HTML5 • CSS3 • Vanilla JS • Canvas API</td>
+                    </tr>
+                </table>
+
+                <div class="hero-action-buttons">
+                    <a href="https://shotify-five.vercel.app/index.html" target="_blank" class="btn-case-cta">
+                        <span>Live Website</span> &rarr;
+                    </a>
+                    <a href="https://github.com/farr4/shotify.git" target="_blank" class="btn-case-cta outline">
+                        <span>GitHub Repository</span>
+                    </a>
+                    <a href="index.html#projects" class="btn-case-cta outline">
+                        <span>Back to Home</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Mockup Image -->
+            <div class="hero-mockup-side">
+                <div class="mockup-glass-card">
+                    <!-- Standard mockup visual from assets -->
+                    <img src="assets/shotify.png" alt="Shotify Mockup Visual">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Context Section: Problem & Solution -->
+    <section class="case-section">
+        <h3 class="section-headline">Context & Brief</h3>
+        <div class="problem-solution-grid">
+            <div class="intro-column">
+                <h4>The Problem</h4>
+                <p>
+                    Traditional event photobooths are expensive, location-dependent, and often inaccessible for small
+                    communities or campus events. Existing digital alternatives usually require dedicated applications
+                    or offer limited customization for organizers.
+                </p>
+                <div class="bullets-list">
+                    <span class="bullet-item">High equipment costs for temporary events.</span>
+                    <span class="bullet-item">Limited customization for event branding.</span>
+                    <span class="bullet-item">Difficult photo distribution after the event.</span>
+                </div>
+            </div>
+            <div class="intro-column">
+                <h4>The Solution</h4>
+                <p>
+                    Shotify transforms any browser into an interactive photobooth. Organizers can create custom event
+                    frames while participants capture and instantly download branded photos without installing any
+                    application.
+                </p>
+                <div class="bullets-list">
+                    <span class="bullet-item">Browser-based camera access.</span>
+                    <span class="bullet-item">Custom event frame system.</span>
+                    <span class="bullet-item">Instant photo download.</span>
+                    <span class="bullet-item">Responsive experience across devices.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features Section -->
+    <section class="case-section">
+        <h3 class="section-headline headline-centered">Key Features</h3>
+        <div class="features-grid">
+            <!-- Feature 1 -->
+            <div class="feature-card">
+                <span class="feature-icon-box">📷</span>
+                <h4 class="feature-title">Camera Access</h4>
+                <p class="feature-desc">Capture photos directly through the browser using the native Camera API.</p>
+            </div>
+            <!-- Feature 2 -->
+            <div class="feature-card">
+                <span class="feature-icon-box">🖼️</span>
+                <h4 class="feature-title">Custom Frames</h4>
+                <p class="feature-desc">Upload and apply personalized event overlays without additional software.</p>
+            </div>
+            <!-- Feature 3 -->
+            <div class="feature-card">
+                <span class="feature-icon-box">⏱️</span>
+                <h4 class="feature-title">Countdown Timer</h4>
+                <p class="feature-desc">Integrated countdown for a more natural photo-taking experience.</p>
+            </div>
+            <!-- Feature 4 -->
+            <div class="feature-card">
+                <span class="feature-icon-box">🔑</span>
+                <h4 class="feature-title">Event Code System</h4>
+                <p class="feature-desc">Join specific events using a unique event code provided by organizers.</p>
+            </div>
+            <!-- Feature 5 -->
+            <div class="feature-card">
+                <span class="feature-icon-box">💾</span>
+                <h4 class="feature-title">Photo Download</h4>
+                <p class="feature-desc">Instantly export captured photos in high quality.</p>
+            </div>
+            <!-- Feature 6 -->
+            <div class="feature-card">
+                <span class="feature-icon-box">📱</span>
+                <h4 class="feature-title">Responsive Layout</h4>
+                <p class="feature-desc">Optimized for desktop, tablet, and mobile browsers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Role Section -->
+    <section class="case-section">
+        <h3 class="section-headline">Technical Contribution</h3>
+        <div class="role-columns-grid">
+            <!-- Left: Responsibilities -->
+            <div class="role-column-card">
+                <h4 class="role-card-headline">Responsibilities</h4>
+                <ul class="bullets-list">
+                    <li class="bullet-item">Product ideation and feature planning.</li>
+                    <li class="bullet-item">UI/UX design from wireframes to high-fidelity interfaces.</li>
+                    <li class="bullet-item">Frontend development using HTML, CSS, JavaScript, and Canvas API.</li>
+                    <li class="bullet-item">Responsive implementation and browser compatibility.</li>
+                    <li class="bullet-item">Final integration, testing, and deployment.</li>
+                </ul>
+            </div>
+            <!-- Right: Contribution -->
+            <div class="role-column-card">
+                <h4 class="role-card-headline">Project Contribution</h4>
+                <table class="specs-table-mini">
+                    <tr>
+                        <td class="mini-label">Type</td>
+                        <td class="mini-value">Academic Team Project</td>
+                    </tr>
+                    <tr>
+                        <td class="mini-label">Key Focus</td>
+                        <td class="mini-value">Product Strategy • UI/UX Design • Frontend Development • Deployment</td>
+                    </tr>
+                    <tr>
+                        <td class="mini-label">Flow Logic</td>
+                        <td class="mini-value">System Flow</td>
+                    </tr>
+                    <tr>
+                        <td class="mini-label">Layout</td>
+                        <td class="mini-value">UI Implementation</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Visuals Section -->
+    <section class="case-section">
+        <h3 class="section-headline headline-centered">Case Visuals</h3>
+        <div class="project-gallery-grid">
+            <!-- Screen 1 -->
+            <div class="gallery-item" onclick="openLightbox('assets/screen-01.png', 'SCREEN 01 / HOMEPAGE')">
+                <div class="gallery-image-card">
+                    <img src="assets/screen-01.png" alt="SCREEN 01 / HOMEPAGE"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="img-fallback"
+                        style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:rgba(0,0,0,0.02); color:var(--text-muted); font-size:0.85rem; font-weight:500;">
+                        <span>SCREEN 01 / HOMEPAGE</span>
+                    </div>
+                </div>
+                <div class="gallery-caption">SCREEN 01 / HOMEPAGE</div>
+            </div>
+
+            <!-- Screen 2 -->
+            <div class="gallery-item" onclick="openLightbox('assets/screen-02.png', 'SCREEN 02 / CHOOSE FRAMES')">
+                <div class="gallery-image-card">
+                    <img src="assets/screen-02.png" alt="SCREEN 02 / CHOOSE FRAMES"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="img-fallback"
+                        style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:rgba(0,0,0,0.02); color:var(--text-muted); font-size:0.85rem; font-weight:500;">
+                        <span>SCREEN 02 / CHOOSE FRAMES</span>
+                    </div>
+                </div>
+                <div class="gallery-caption">SCREEN 02 / CHOOSE FRAMES</div>
+            </div>
+
+            <!-- Screen 3 -->
+            <div class="gallery-item" onclick="openLightbox('assets/screen-03.png', 'SCREEN 03 / CAMERA INTERFACE')">
+                <div class="gallery-image-card">
+                    <img src="assets/screen-03.png" alt="SCREEN 03 / CAMERA INTERFACE"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="img-fallback"
+                        style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:rgba(0,0,0,0.02); color:var(--text-muted); font-size:0.85rem; font-weight:500;">
+                        <span>SCREEN 03 / CAMERA INTERFACE</span>
+                    </div>
+                </div>
+                <div class="gallery-caption">SCREEN 03 / CAMERA INTERFACE</div>
+            </div>
+
+            <!-- Screen 4 -->
+            <div class="gallery-item" onclick="openLightbox('assets/screen-04.png', 'SCREEN 04 / CUSTOMIZATION')">
+                <div class="gallery-image-card">
+                    <img src="assets/screen-04.png" alt="SCREEN 04 / CUSTOMIZATION"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="img-fallback"
+                        style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:rgba(0,0,0,0.02); color:var(--text-muted); font-size:0.85rem; font-weight:500;">
+                        <span>SCREEN 04 / CUSTOMIZATION</span>
+                    </div>
+                </div>
+                <div class="gallery-caption">SCREEN 04 / CUSTOMIZATION</div>
+            </div>
+
+            <!-- Screen 5 -->
+            <div class="gallery-item gallery-item-full"
+                onclick="openLightbox('assets/screen-05.png', 'SCREEN 05 / MONETIZE PAGE')">
+                <div class="gallery-image-card">
+                    <img src="assets/screen-05.png" alt="SCREEN 05 / MONETIZE PAGE"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="img-fallback"
+                        style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:rgba(0,0,0,0.02); color:var(--text-muted); font-size:0.85rem; font-weight:500;">
+                        <span>SCREEN 05 / MONETIZE PAGE</span>
+                    </div>
+                </div>
+                <div class="gallery-caption">SCREEN 05 / MONETIZE PAGE</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learnings & Reflection Section -->
+    <section class="case-section">
+        <h3 class="section-headline">Reflection & Learnings</h3>
+        <div class="reflection-block">
+            <div class="learnings-list-grid">
+                <span class="learning-point-item">Designing a product from idea to deployment</span>
+                <span class="learning-point-item">Collaborating effectively in a development team</span>
+                <span class="learning-point-item">Working with Browser Camera & Canvas APIs</span>
+                <span class="learning-point-item">Building responsive interfaces across devices</span>
+                <span class="learning-point-item">Translating design concepts into functional code</span>
+                <span class="learning-point-item">Balancing user experience with technical constraints</span>
+            </div>
+            <p class="case-desc-text">
+                This project strengthened both my design and development skills by taking a product from concept to
+                deployment. I learned how to collaborate in a team, transform ideas into intuitive user experiences, and
+                overcome technical challenges while building browser-based interactive applications.
+            </p>
+        </div>
+    </section>
+
+    <!-- Next Projects Section -->
+    <section class="case-section">
+        <h3 class="section-headline headline-centered">Continue Exploring</h3>
+        <div class="next-projects-grid">
+            <!-- Spark -->
+            <a href="spark.html" class="next-project-card">
+                <div class="next-card-thumb">
+                    <img src="assets/spark.png" alt="Spark"
+                        onerror="this.classList.add('is-missing'); this.parentElement.classList.add('image-missing');">
+                </div>
+                <div>
+                    <h4 class="next-card-title">Spark</h4>
+                    <p class="next-card-desc">TOPSIS-Based Decision Support System for Semester 5 Path Selection.</p>
+                </div>
+                <div class="btn-arrow-row">
+                    <span>View Project Study</span> &rarr;
+                </div>
+            </a>
+
+            <!-- SITARA -->
+            <a href="sitara.html" class="next-project-card">
+                <div class="next-card-thumb">
+                    <img src="assets/sitara.png" alt="SITARA"
+                        onerror="this.classList.add('is-missing'); this.parentElement.classList.add('image-missing');">
+                </div>
+                <div>
+                    <h4 class="next-card-title">SITARA</h4>
+                    <p class="next-card-desc">Government Project Monitoring & Public Transparency System.</p>
+                </div>
+                <div class="btn-arrow-row">
+                    <span>View Project Study</span> &rarr;
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="lightbox-modal">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" src="" alt="">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+
+    <!-- Lightbox Modal Logic -->
+    <script>
+        function openLightbox(src, caption) {
+            const modal = document.getElementById('lightbox-modal');
+            const img = document.getElementById('lightbox-img');
+            const captionElem = document.getElementById('lightbox-caption');
+
+            img.src = src;
+            captionElem.textContent = caption;
+
+            modal.style.display = 'flex';
+            // Force reflow to allow transition
+            modal.offsetHeight;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Disable background scroll
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Re-enable background scroll
+            }, 300);
+        }
+
+        // Close when clicking overlay (outside image)
+        document.getElementById('lightbox-modal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // Close on Escape key press
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark Case Study | Fara Nabila</title>
+    <meta name="description"
+        content="Case study for Spark, a Decision Support System for Semester 5 Pathway Selection.">
+    <!-- Favicon Branding -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo fn.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/logo fn.png">
+    <link rel="apple-touch-icon" href="assets/logo fn.png">
+    <!-- Google Fonts: Plus Jakarta Sans for UI/body, Instrument Serif for elegant editorial serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Compact Custom Layout tweaks for detail pages */
+        .case-study-hero {
+            padding-top: 130px;
+            padding-bottom: 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero-subtitle-centered {
+            font-size: 1.15rem;
+            color: var(--accent-orange);
+            font-weight: 600;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .case-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            width: 100%;
+            margin-top: 36px;
+            max-width: 900px;
+        }
+
+        .case-meta-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .case-meta-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .case-meta-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .case-body-section {
+            padding: 48px 24px 100px 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .case-section {
+            margin-bottom: 72px;
+            text-align: left;
+        }
+
+        .case-intro-block {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+            margin-bottom: 72px;
+        }
+
+        .case-content-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+            border-left: 3px solid var(--accent-orange);
+            padding-left: 12px;
+            text-align: left;
+        }
+
+        .case-content-title.centered {
+            text-align: center;
+            border-left: none;
+            padding-left: 0;
+            margin-bottom: 32px;
+        }
+
+        .case-text-paragraph {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 0;
+            text-align: left;
+        }
+
+        /* Core Architecture 3-Card Grid */
+        .features-outline-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-outline-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: left;
+            transition: var(--transition-smooth);
+        }
+
+        .feature-outline-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+        }
+
+        .feature-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        /* Technical Role Split Layout */
+        .role-columns-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 32px;
+            width: 100%;
+            margin-top: 28px;
+        }
+
+        .role-column-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: var(--glass-shadow);
+            text-align: left;
+        }
+
+        .card-column-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            border-bottom: 1.5px solid rgba(0, 0, 0, 0.04);
+            padding-bottom: 10px;
+        }
+
+        .bullets-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .bullet-item {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .bullet-item::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-orange);
+            font-weight: bold;
+        }
+
+        .specs-table-mini {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .specs-table-mini td {
+            padding: 10px 0;
+            font-size: 0.88rem;
+            vertical-align: top;
+            border-bottom: 1.5px dashed rgba(0, 0, 0, 0.04);
+        }
+
+        .specs-table-mini tr:last-child td {
+            border-bottom: none;
+        }
+
+        .mini-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            width: 110px;
+            padding-top: 2px;
+        }
+
+        .mini-value {
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        /* Spark Project Contribution Redesign */
+        .spark-contribution-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .spark-grid-row {
+            display: grid;
+            grid-template-columns: minmax(120px, 140px) 1fr;
+            gap: 16px;
+            align-items: start;
+            border-bottom: 1.5px dashed rgba(0, 0, 0, 0.04);
+            padding-bottom: 12px;
+        }
+
+        .spark-grid-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .spark-grid-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            padding-top: 2px;
+        }
+
+        .spark-grid-value {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .spark-collaboration-box {
+            border-top: 1.5px dashed rgba(0, 0, 0, 0.04);
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .spark-collaboration-desc {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            .spark-grid-row {
+                grid-template-columns: 1fr;
+                gap: 4px;
+                padding-bottom: 10px;
+            }
+            .spark-grid-label {
+                margin-bottom: 2px;
+            }
+        }
+
+        /* Gallery Section Grid styling */
+        .gallery-grid-spark {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .gallery-item {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .gallery-item-full {
+            grid-column: span 2;
+        }
+
+        .gallery-image-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .gallery-item-full .gallery-image-card {
+            aspect-ratio: 21 / 9;
+        }
+
+        .gallery-image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover .gallery-image-card {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+            border-color: rgba(0, 0, 0, 0.12);
+        }
+
+        .gallery-item:hover .gallery-image-card img {
+            transform: scale(1.02);
+        }
+
+        .gallery-caption {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            text-align: left;
+            padding-left: 4px;
+        }
+
+        /* Learning and Reflection Section styling */
+        .learnings-list-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+            margin-top: 24px;
+        }
+
+        .learning-point-item {
+            background: rgba(0, 0, 0, 0.01);
+            border: 1.5px dashed rgba(0, 0, 0, 0.05);
+            border-radius: 14px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .point-check {
+            color: var(--accent-orange);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .point-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .reflection-block {
+            border-left: 2px solid rgba(0, 0, 0, 0.06);
+            padding-left: 24px;
+            margin-top: 28px;
+        }
+
+        .reflection-paragraph {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            text-align: left;
+            margin-bottom: 0;
+        }
+
+        /* Floating navigation */
+        .back-nav-container {
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            z-index: 1000;
+        }
+
+        .btn-back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .btn-back-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            border-color: rgba(0, 0, 0, 0.12);
+        }
+
+        /* Lightbox Modal CSS */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            padding-top: 80px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox-content {
+            margin: auto;
+            display: block;
+            max-width: 85%;
+            max-height: 75vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .lightbox-caption {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            text-align: center;
+            color: var(--text-primary);
+            padding: 20px 0;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 32px;
+            right: 40px;
+            color: var(--text-primary);
+            font-size: 36px;
+            font-weight: 300;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .lightbox-close:hover {
+            color: var(--accent-orange);
+            transform: scale(1.05);
+        }
+
+        /* Tablet & Mobile responsive behavior overrides */
+        @media (max-width: 900px) {
+            .case-meta-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .case-study-hero {
+                padding-top: 100px;
+                padding-bottom: 24px;
+            }
+
+            .case-body-section {
+                padding: 32px 20px 80px 20px;
+            }
+
+            .case-intro-block {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                margin-bottom: 48px;
+            }
+
+            .features-outline-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .role-columns-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .gallery-grid-spark {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .gallery-item-full {
+                grid-column: span 1;
+            }
+
+            .gallery-item-full .gallery-image-card {
+                aspect-ratio: 16 / 10;
+            }
+
+            .learnings-list-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .reflection-block {
+                padding-left: 16px;
+            }
+
+            .case-section {
+                margin-bottom: 48px;
+            }
+
+            .lightbox-close {
+                top: 16px;
+                right: 16px;
+                width: 40px;
+                height: 40px;
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Back Navigation -->
+    <div class="back-nav-container">
+        <a href="index.html#projects" class="btn-back-home">
+            &larr; Back to Portfolio
+        </a>
+    </div>
+
+    <!-- Case Study Hero -->
+    <header class="case-study-hero section-container">
+        <h1 class="section-title">Spark <span class="serif-italic-centered">Case Study</span></h1>
+        <p class="hero-subtitle-centered">Decision Support System for Semester 5 Pathway Selection</p>
+
+        <div class="case-meta-grid">
+            <div class="case-meta-card">
+                <span class="case-meta-label">Client</span>
+                <span class="case-meta-value">Academic Project</span>
+            </div>
+            <div class="case-meta-card">
+                <span class="case-meta-label">Timeline</span>
+                <span class="case-meta-value">2026</span>
+            </div>
+            <div class="case-meta-card">
+                <span class="case-meta-label">Role</span>
+                <span class="case-meta-value">Product & Web Development</span>
+            </div>
+            <div class="case-meta-card">
+                <span class="case-meta-label">Stack</span>
+                <span class="case-meta-value">HTML5 • CSS3 • JS • TOPSIS</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Case Study Content -->
+    <main class="case-body-section">
+
+        <!-- Context Grid: Problem & Solution -->
+        <section class="case-intro-block">
+            <div>
+                <h3 class="case-content-title">The Problem</h3>
+                <p class="case-text-paragraph">Information Systems students approaching Semester 5 may face uncertainty
+                    when choosing the academic pathway that best matches their interests and priorities. Without a
+                    structured evaluation method, students may find it difficult to compare available options and make a
+                    decision based on multiple personal criteria.</p>
+            </div>
+            <div>
+                <h3 class="case-content-title">The Solution</h3>
+                <p class="case-text-paragraph">Spark provides an interactive web-based decision support system where
+                    students answer questions based on their preferences and priorities. Their responses are processed
+                    using the TOPSIS method to evaluate available pathways and generate a ranked recommendation based on
+                    proximity to the ideal solution.</p>
+            </div>
+        </section>
+
+        <!-- Core Architecture Section -->
+        <section class="case-section">
+            <h3 class="case-content-title centered">Core Architecture</h3>
+            <div class="features-outline-grid">
+                <!-- Card 1 -->
+                <div class="feature-outline-card">
+                    <h4 class="feature-title">01. User Assessment</h4>
+                    <p class="case-text-paragraph" style="font-size: 0.88rem; margin-top: 8px;">Collects student
+                        preferences and priorities through an interactive questionnaire designed around the criteria
+                        used in the decision-making process.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="feature-outline-card">
+                    <h4 class="feature-title">02. TOPSIS Processing</h4>
+                    <p class="case-text-paragraph" style="font-size: 0.88rem; margin-top: 8px;">Processes user inputs
+                        using the TOPSIS method to evaluate alternatives based on their relative distance from the ideal
+                        positive and negative solutions.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="feature-outline-card">
+                    <h4 class="feature-title">03. Ranked Recommendation</h4>
+                    <p class="case-text-paragraph" style="font-size: 0.88rem; margin-top: 8px;">Generates a personalized
+                        ranking of Semester 5 pathways to help students identify the option most aligned with their
+                        preferences.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Contribution Section -->
+        <section class="case-section">
+            <h3 class="case-content-title">My Technical Role</h3>
+            <p class="case-text-paragraph" style="font-size: 1.05rem; line-height: 1.6;">
+                I served as the primary product and technical contributor for Spark, leading the project from initial
+                ideation to final deployment. My responsibilities included developing the original product concept,
+                designing the user flow and interface, implementing the TOPSIS decision-making logic, building the
+                complete web application using HTML, CSS, and JavaScript, testing the recommendation flow, and deploying
+                the finished website.
+            </p>
+
+            <div class="role-columns-grid">
+                <!-- Column 1: Responsibilities -->
+                <div class="role-column-card">
+                    <h4 class="card-column-title">Responsibilities</h4>
+                    <ul class="bullets-list">
+                        <li class="bullet-item">Developed the original product idea and feature concept.</li>
+                        <li class="bullet-item">Designed the user flow and interface.</li>
+                        <li class="bullet-item">Implemented the TOPSIS decision-making logic.</li>
+                        <li class="bullet-item">Developed the complete web application using HTML, CSS, and JavaScript.
+                        </li>
+                        <li class="bullet-item">Tested and refined the recommendation flow.</li>
+                        <li class="bullet-item">Completed and deployed the final website.</li>
+                    </ul>
+                </div>
+                <!-- Column 2: Project Contribution -->
+                <div class="role-column-card">
+                    <h4 class="card-column-title" style="margin-bottom: 24px;">Project Contribution</h4>
+                    <div class="spark-contribution-grid">
+                        <div class="spark-grid-row">
+                            <span class="spark-grid-label">TYPE</span>
+                            <span class="spark-grid-value">Academic Team Project — 2 Members</span>
+                        </div>
+                        <div class="spark-grid-row">
+                            <span class="spark-grid-label">MY ROLE</span>
+                            <span class="spark-grid-value">Primary Product & Technical Contributor</span>
+                        </div>
+                        <div class="spark-grid-row">
+                            <span class="spark-grid-label">KEY FOCUS</span>
+                            <span class="spark-grid-value">Product Ideation • UI/UX • TOPSIS Logic • Web Development • Deployment</span>
+                        </div>
+                    </div>
+                    <div class="spark-collaboration-box">
+                        <span class="spark-grid-label">COLLABORATION</span>
+                        <p class="spark-collaboration-desc">My teammate focused on project documentation, while I led the product ideation, interface design, TOPSIS implementation, web development, testing, and deployment. The final project presentation was delivered collaboratively.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case Visuals Section -->
+        <section class="case-section">
+            <h3 class="case-content-title centered">Case Visuals</h3>
+            <div class="gallery-grid-spark">
+                <!-- Item 1 -->
+                <div class="gallery-item" onclick="openLightbox('assets/spark-screen-01.png', 'SCREEN 01 / Homepage')">
+                    <div class="gallery-image-card">
+                        <img src="assets/spark-screen-01.png" alt="Homepage"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-fallback"
+                            style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:rgba(0,0,0,0.02); color:var(--text-muted); font-size:0.85rem; font-weight:500;">
+                            <span>SCREEN 01 / Homepage</span>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">SCREEN 01 / Homepage</div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="gallery-item"
+                    onclick="openLightbox('assets/spark-screen-02.png', 'SCREEN 02 / CHOOSE METHOD')">
+                    <div class="gallery-image-card">
+                        <img src="assets/spark-screen-02.png" alt="CHOOSE METHOD"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-fallback"
+                            style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:rgba(0,0,0,0.02); color:var(--text-muted); font-size:0.85rem; font-weight:500;">
+                            <span>SCREEN 02 / CHOOSE METHOD</span>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">SCREEN 02 / CHOOSE METHOD</div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="gallery-item"
+                    onclick="openLightbox('assets/spark-screen-03.png', 'SCREEN 03 / PREFERENCES')">
+                    <div class="gallery-image-card">
+                        <img src="assets/spark-screen-03.png" alt="PREFERENCES"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-fallback"
+                            style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:rgba(0,0,0,0.02); color:var(--text-muted); font-size:0.85rem; font-weight:500;">
+                            <span>SCREEN 03 / PREFERENCES</span>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">SCREEN 03 / PREFERENCES</div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="gallery-item"
+                    onclick="openLightbox('assets/spark-screen-04.png', 'SCREEN 04 / TOPSIS Recommendation Result')">
+                    <div class="gallery-image-card">
+                        <img src="assets/spark-screen-04.png" alt="TOPSIS Recommendation Result"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-fallback"
+                            style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:rgba(0,0,0,0.02); color:var(--text-muted); font-size:0.85rem; font-weight:500;">
+                            <span>SCREEN 04 / TOPSIS Recommendation Result</span>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">SCREEN 04 / TOPSIS Recommendation Result</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Reflection & Learnings Section -->
+        <section class="case-section">
+            <h3 class="case-content-title">Reflection & Learnings</h3>
+
+            <div class="learnings-list-grid">
+                <div class="learning-point-item">
+                    <span class="point-check">✓</span>
+                    <span class="point-text">Translating a Decision-Making Method into Web Logic</span>
+                </div>
+                <div class="learning-point-item">
+                    <span class="point-check">✓</span>
+                    <span class="point-text">Implementing TOPSIS in an Interactive System</span>
+                </div>
+                <div class="learning-point-item">
+                    <span class="point-check">✓</span>
+                    <span class="point-text">Structuring Multi-Criteria User Inputs</span>
+                </div>
+                <div class="learning-point-item">
+                    <span class="point-check">✓</span>
+                    <span class="point-text">Designing Recommendation-Based User Experiences</span>
+                </div>
+                <div class="learning-point-item">
+                    <span class="point-check">✓</span>
+                    <span class="point-text">Building a Web Product from Idea to Deployment</span>
+                </div>
+            </div>
+
+            <div class="reflection-block">
+                <p class="reflection-paragraph">
+                    Building Spark taught me how to translate a mathematical decision-making method into an interactive
+                    web experience. The project challenged me to connect user preferences, multi-criteria calculations,
+                    and interface design into one coherent system. It also strengthened my ability to develop a digital
+                    product from initial ideation and logic design to implementation, testing, and deployment.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="lightbox-modal">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" src="" alt="">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+
+    <!-- Lightbox Script -->
+    <script>
+        function openLightbox(imgSrc, captionText) {
+            const modal = document.getElementById("lightbox-modal");
+            const modalImg = document.getElementById("lightbox-img");
+            const caption = document.getElementById("lightbox-caption");
+
+            modal.style.display = "block";
+            modalImg.src = imgSrc;
+            caption.innerHTML = captionText;
+            document.body.style.overflow = "hidden"; // disable scroll
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById("lightbox-modal");
+            modal.style.display = "none";
+            document.body.style.overflow = ""; // enable scroll
+        }
+
+        // Close on esc key
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                closeLightbox();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

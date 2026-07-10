@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selected Frames | Fara Nabila</title>
+    <meta name="description" content="Selected Frames gallery for Fara Nabila.">
+    <!-- Favicon Branding -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo fn.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/logo fn.png">
+    <link rel="apple-touch-icon" href="assets/logo fn.png">
+    <!-- Google Fonts: Plus Jakarta Sans for UI/body, Instrument Serif for elegant editorial serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .archive-hero {
+            padding-top: 150px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .gallery-container {
+            max-width: 1000px;
+            margin: 0 auto 120px auto;
+            padding: 0 24px;
+        }
+
+        .gallery-grid-two {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            width: 100%;
+        }
+
+        .gallery-card-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .gallery-card-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.05);
+        }
+
+        .visual-box-placeholder {
+            aspect-ratio: 16 / 10;
+            height: auto;
+            background: rgba(0, 0, 0, 0.02);
+            border-bottom: 1px solid var(--glass-border);
+            display: block;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .cover-img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-card-item:hover .cover-img {
+            transform: scale(1.02);
+        }
+
+        .gallery-card-desc {
+            padding: 24px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+        }
+
+        .gallery-card-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent-orange);
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .gallery-card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .gallery-card-text {
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .gallery-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--text-primary);
+            color: #FFFFFF;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: var(--transition-smooth);
+            border: 1px solid var(--text-primary);
+            cursor: pointer;
+            margin-top: auto;
+            width: fit-content;
+            text-decoration: none;
+        }
+
+        .gallery-btn:hover {
+            background: transparent;
+            color: var(--text-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-btn svg {
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-btn:hover svg {
+            transform: scale(1.05);
+        }
+
+        .back-nav-container {
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            z-index: 1000;
+        }
+
+        .btn-back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .btn-back-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            border-color: rgba(0, 0, 0, 0.12);
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid-two {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .archive-hero {
+                padding-top: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Back Button -->
+    <div class="back-nav-container">
+        <a href="index.html#creative" class="btn-back-home">
+            &larr; Back to Portfolio
+        </a>
+    </div>
+
+    <!-- Hero Header -->
+    <header class="archive-hero section-container">
+        <h1 class="section-title">Selected <span class="serif-italic-centered">Frames</span></h1>
+        <p class="hero-subtitle-centered">Visual Stories & Creative Works</p>
+    </header>
+
+    <!-- Gallery Grid -->
+    <main class="gallery-container">
+        <div class="gallery-grid-two">
+            <!-- Card 01: Villa Promotion -->
+            <div class="gallery-card-item">
+                <div class="visual-box-placeholder">
+                    <img src="assets/villa-01.jpeg" alt="Villa Promotion Work" class="cover-img"
+                        onerror="this.style.display='none';">
+                </div>
+                <div class="gallery-card-desc">
+                    <span class="gallery-card-tag">Villa Promotion</span>
+                    <h4 class="gallery-card-title">Hospitality Visual Campaign</h4>
+                    <p class="gallery-card-text">Promotional video content created for villa marketing, capturing
+                        spaces, atmosphere, and guest experiences through visual storytelling.
+                    </p>
+                    <a href="https://youtube.com/shorts/8DmOPQk1OpQ?si=iVXqZZy2XLRsCuOj" target="_blank"
+                        class="gallery-btn">
+                        <span>Watch Project</span> &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 02: Digicam Collection -->
+            <div class="gallery-card-item">
+                <div class="visual-box-placeholder">
+                    <img src="assets/digicam.png" alt="Digicam Photography" class="cover-img"
+                        onerror="this.style.display='none';">
+                </div>
+                <div class="gallery-card-desc">
+                    <span class="gallery-card-tag">Digicam Collection</span>
+                    <h4 class="gallery-card-title">Through My Digicam</h4>
+                    <p class="gallery-card-text">A personal collection of everyday moments, places, and fleeting details
+                        captured through my digital camera.</p>
+                    <a href="https://instagram.com/thru.abils.lens" target="_blank" class="gallery-btn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                            style="display: inline-block; vertical-align: middle;">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        <span style="margin-left: 6px;">View on Instagram</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>
