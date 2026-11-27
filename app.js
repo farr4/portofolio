@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const navbar = document.getElementById("navbar");
     const navPillBg = document.getElementById("nav-pill-bg");
     const navLinks = document.querySelectorAll(".nav-link");
-    const sections = document.querySelectorAll("#home, #about, #expertise, #workflow, #projects, #creative, #contact");
+    const sections = document.querySelectorAll("#home, #about, #experience, #expertise, #workflow, #projects, #creative, #contact");
     
     let isScrolling = false;
     
@@ -167,11 +167,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================
     const subtitleDisplay = document.getElementById("hero-subtitle");
     const roles = [
-        "Information Systems Student",
-        "Creative Technologist",
-        "UI/UX & Web Developer",
-        "Business Analyst Enthusiast",
-        "Always Learning, Always Building."
+        "IT Project Manager & Information Systems Student",
+        "Project Manager @ Noohtify",
+        "Business & Systems Analyst",
+        "UI/UX & Web Enthusiast"
     ];
     let currentRoleIndex = 0;
     
@@ -239,6 +238,167 @@ document.addEventListener("DOMContentLoaded", () => {
         mobileToggle.addEventListener("click", () => {
             navMenu.classList.toggle("mobile-active");
             mobileToggle.classList.toggle("menu-open");
+        });
+    }
+
+    // ==========================================
+    // PROJECTS CATEGORY FILTER
+    // ==========================================
+    const filterButtons = document.querySelectorAll(".filter-pill-btn");
+    const projectCards = document.querySelectorAll(".project-card[data-category]");
+
+    if (filterButtons.length && projectCards.length) {
+        filterButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const filter = btn.dataset.filter;
+
+                filterButtons.forEach((b) => {
+                    b.classList.remove("active");
+                    b.setAttribute("aria-selected", "false");
+                });
+                btn.classList.add("active");
+                btn.setAttribute("aria-selected", "true");
+
+                projectCards.forEach((card) => {
+                    const matches = filter === "all" || card.dataset.category === filter;
+                    card.classList.toggle("is-hidden", !matches);
+                });
+            });
+        });
+    }
+
+    // ==========================================
+    // PM CASE STUDY MODAL
+    // ==========================================
+    const pmCaseStudies = {
+        wings: {
+            badge: "Co-PM • Noohtify Digital Agency",
+            title: "WINGS Website Revamp & CMS Rollout",
+            subtitle: "Co-PM • Consumer Brand Web Revamps & CMS Delivery",
+            overview:
+                "Co-managed consumer brand website revamps, Strapi CMS rollout workflows, and marketing tools platform hypercare across WINGS digital initiatives—keeping specific brand names confidential.",
+            responsibilities: [
+                "Coordinated project timelines, weekly client updates, and multi-round design and development review cycles.",
+                "Aligned Strapi CMS content workflows, SIT/UAT readiness, and post-launch hypercare issue resolution.",
+                "Tracked cross-project API dependencies between marketing tools and web platforms alongside handover documentation."
+            ],
+            scope:
+                "Cross-functional coordination across UI/UX design, frontend/CMS engineering, QA, and enterprise client stakeholders.",
+            deliverables:
+                "Aligned milestone schedules, structured review trackers, SIT/UAT sign-off readiness, and CMS handover guidelines.",
+            tools: ["Figma", "Google Workspace", "Excel", "Strapi & Laravel CMS", "TaskHub", "Obsidian"]
+        },
+        "iradat-taikisha": {
+            badge: "Project Manager • Noohtify Digital Agency",
+            title: "Iradat & Taikisha Corporate Web Delivery",
+            subtitle: "Project Manager • End-to-End Corporate Website Revamps",
+            overview:
+                "Leading end-to-end corporate website revamp delivery as primary Project Manager for Iradat (via mid-project handover) and Taikisha (bilingual corporate revamp).",
+            responsibilities: [
+                "Managed Iradat mid-project handover, client content gathering, milestone tracking, and go-live coordination.",
+                "Owned Taikisha bilingual corporate website timelines, revision quota tracking, and management design review cycles.",
+                "Bridged communication between internal designers, developers, QA, and client decision-makers."
+            ],
+            scope:
+                "Full delivery lifecycle covering schedule ownership, scope and revision governance, content alignment, and launch readiness.",
+            deliverables:
+                "Delivery timelines, weekly client status reports, content & revision trackers, and coordinated go-live sign-offs.",
+            tools: ["Figma", "Google Workspace", "Excel", "Strapi & Laravel CMS", "TaskHub", "Obsidian"]
+        }
+    };
+
+    const modalOverlay = document.getElementById("pm-modal-overlay");
+    const modalBadge = document.getElementById("pm-modal-badge");
+    const modalTitle = document.getElementById("pm-modal-title");
+    const modalSubtitle = document.getElementById("pm-modal-subtitle");
+    const modalBody = document.getElementById("pm-modal-body");
+    const modalClose = document.getElementById("pm-modal-close");
+    const caseStudyTriggers = document.querySelectorAll(".pm-case-study-trigger");
+
+    function closeCaseStudyModal() {
+        if (!modalOverlay) return;
+        modalOverlay.classList.remove("is-open");
+        modalOverlay.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+    }
+
+    function openCaseStudyModal(key) {
+        const data = pmCaseStudies[key];
+        if (!data || !modalOverlay) return;
+
+        modalBadge.textContent = data.badge;
+        modalTitle.textContent = data.title;
+        modalSubtitle.textContent = data.subtitle;
+
+        modalBody.innerHTML = "";
+
+        const addTextSection = (heading, text) => {
+            const sec = document.createElement("div");
+            sec.className = "pm-modal-section";
+            const h4 = document.createElement("h4");
+            h4.textContent = heading;
+            const p = document.createElement("p");
+            p.textContent = text;
+            sec.append(h4, p);
+            modalBody.appendChild(sec);
+        };
+
+        addTextSection("Overview", data.overview);
+
+        const respSec = document.createElement("div");
+        respSec.className = "pm-modal-section";
+        const respH4 = document.createElement("h4");
+        respH4.textContent = "Role & Coordination";
+        const ul = document.createElement("ul");
+        ul.className = "pm-modal-list";
+        data.responsibilities.forEach((item) => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            ul.appendChild(li);
+        });
+        respSec.append(respH4, ul);
+        modalBody.appendChild(respSec);
+
+        addTextSection("Scope", data.scope);
+        addTextSection("Key Deliverables", data.deliverables);
+
+        const toolsSec = document.createElement("div");
+        toolsSec.className = "pm-modal-section";
+        const toolsH4 = document.createElement("h4");
+        toolsH4.textContent = "Tools";
+        const toolsWrap = document.createElement("div");
+        toolsWrap.className = "pm-modal-tools";
+        data.tools.forEach((tool) => {
+            const tag = document.createElement("span");
+            tag.className = "project-tech-tag";
+            tag.textContent = tool;
+            toolsWrap.appendChild(tag);
+        });
+        toolsSec.append(toolsH4, toolsWrap);
+        modalBody.appendChild(toolsSec);
+
+        modalOverlay.classList.add("is-open");
+        modalOverlay.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+    }
+
+    if (caseStudyTriggers.length && modalOverlay) {
+        caseStudyTriggers.forEach((trigger) => {
+            trigger.addEventListener("click", () => {
+                openCaseStudyModal(trigger.dataset.caseStudy);
+            });
+        });
+
+        modalClose.addEventListener("click", closeCaseStudyModal);
+        modalOverlay.addEventListener("click", (e) => {
+            if (e.target === modalOverlay) {
+                closeCaseStudyModal();
+            }
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && modalOverlay.classList.contains("is-open")) {
+                closeCaseStudyModal();
+            }
         });
     }
 
